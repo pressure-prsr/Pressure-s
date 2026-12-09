@@ -3016,7 +3016,7 @@ function lbUi(){return '<p class="vlb">Tempel dari sosmed</p><textarea id="vdPz"
 +'<div class="vr"><button class="b" type="button" data-a="lb_paste">Tempel dari clipboard</button></div>'
 +'<div class="vr"><input id="vdLk" type="text" inputmode="url" autocapitalize="off" autocomplete="off" placeholder="Link TikTok, YouTube Shorts, atau link langsung file video (.mp4)" style="flex:1;min-width:0"><button class="b g" type="button" data-a="lb_link">Ambil</button></div>'
 +'<div class="vr"><label class="note" for="vdYtQ" style="flex:none;align-self:center">Kualitas unduhan YouTube</label><select id="vdYtQ" style="flex:1"><option value="">Otomatis</option><option value="720">720p</option><option value="360">360p (hemat)</option></select></div><p class="note">Pilihan kualitas dikirim ke server admin. Jika server belum mendukungnya, kualitas ditentukan server.</p>'
-+'<div id="vdYtX" hidden style="border:1px solid #b9d33a;border-radius:12px;padding:12px;margin:8px 0"><p style="margin:0 0 8px"><b>Link ini belum dikenal.</b> Pilih file videonya sekali, lain kali cukup tempel link.</p><div class="vr"><button class="b" type="button" data-a="lb_gal" style="flex:1">Pilih video dari galeri</button></div><div class="vr"><button class="b g" type="button" data-a="lb_yto" style="flex:1">Buka video di YouTube</button></div><div class="vr"><button class="b" type="button" data-a="lb_ydl" style="flex:1">Unduh lewat server admin</button></div><p class="note">Video belum ada di galeri? Buka videonya di YouTube, unduh dari sana, simpan ke galeri, lalu pilih filenya di sini.</p></div>'
++'<div id="vdYtX" hidden style="border:1px solid #b9d33a;border-radius:12px;padding:12px;margin:8px 0"><p style="margin:0 0 8px"><b>Link ini belum dikenal.</b> Pilih file videonya sekali, lain kali cukup tempel link.</p><p id="vdYtE" class="note" hidden style="word-break:break-word;color:#ff9a8a"></p><div class="vr" id="vdYtEb" hidden><button class="b g" type="button" data-a="lb_yerr" style="flex:1">Salin detail error</button></div><div class="vr"><button class="b" type="button" data-a="lb_gal" style="flex:1">Pilih video dari galeri</button></div><div class="vr"><button class="b g" type="button" data-a="lb_yto" style="flex:1">Buka video di YouTube</button></div><div class="vr"><button class="b" type="button" data-a="lb_ydl" style="flex:1">Unduh lewat server admin</button></div><p class="note">Video belum ada di galeri? Buka videonya di YouTube, unduh dari sana, simpan ke galeri, lalu pilih filenya di sini.</p></div>'
 +'<div id="vdYtV"></div><div id="vdYtL"></div>'
 +'<label class="vs"><span><input type="checkbox" id="vdLbA" checked> Simpan otomatis ke Pustaka</span></label>'
 +'<p class="note">Link TikTok dan YouTube Shorts (youtube.com/shorts/…) diambil lewat server admin (perlu password admin penjualan, bisa gagal jika platform membatasi). Link Instagram dan sejenisnya tidak bisa diunduh dari browser. Link YouTube yang ditempel masuk ke Pustaka klip; ketuk Edit: Shorts diambil lewat server, video biasa perlu dipilih filenya dari galeri satu kali. Simpan videonya ke galeri, lalu ketuk Tambah video/foto atau tempel filenya. Pastikan Anda berhak memakai videonya.</p>'
@@ -3070,6 +3070,7 @@ function lbFindUrl(t){t=String(t||'');var m=t.match(/https?:\/\/[^\s<>"']+/i);if
 function ytIsShort(u){return /youtube\.com\/shorts\//i.test(String(u))}
 function ytGetL(){try{return JSON.parse(localStorage.getItem('yt_links'))||[]}catch(e){return[]}}
 function ytSetL(a){try{localStorage.setItem('yt_links',JSON.stringify(a))}catch(e){msg('Penyimpanan penuh.',3000)}ytRender()}
+function ytSrc(o){return o.u||ytUrl(o)}
 function ytUrl(o){return'https://youtube.com/'+(o.s?'shorts/':'watch?v=')+o.id}
 function ytRender(){var L=$('vdYtL');if(!L)return;L.dataset.r=1;L.innerHTML='';lbRender()}
 function ytShow(e){for(var p=e;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true}
@@ -3077,14 +3078,24 @@ function ytPlay(id){var V=document.getElementById('ytOv');if(V)V.remove();var o=
 V=document.createElement('div');V.id='ytOv';V.style.cssText='position:fixed;inset:0;z-index:9999;background:#000e;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px';
 V.innerHTML='<iframe src="https://www.youtube.com/embed/'+id+'?playsinline=1" title="Pemutar YouTube" allow="autoplay;encrypted-media;fullscreen;picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="border:0;border-radius:12px;background:#111;'+(o.s?'height:min(78vh,160vw);aspect-ratio:9/16':'width:100%;aspect-ratio:16/9')+'"></iframe><button class="b" type="button" style="min-width:200px">Tutup pemutar</button>';
 V.querySelector('button').onclick=function(){V.remove()};document.body.appendChild(V)}
-function ytAdd(u){var id=ytVid(u);if(!id)return;var all=ytGetL(),old=all.filter(function(x){return x.id===id})[0],a=all.filter(function(x){return x.id!==id});a.unshift({id:id,s:ytIsShort(u)?1:(old&&old.s?1:0),t:old&&old.t});ytSetL(a);if(!old||!old.t)ytTitle(id);return id}
+function ytAdd(u){var id=ytVid(u);if(!id)return;var all=ytGetL(),old=all.filter(function(x){return x.id===id})[0],a=all.filter(function(x){return x.id!==id});a.unshift({id:id,s:ytIsShort(u)?1:(old&&old.s?1:0),t:old&&old.t,u:String(u).trim()});ytSetL(a);if(!old||!old.t)ytTitle(id);return id}
 function ytTitle(id){var q=encodeURIComponent('https://www.youtube.com/watch?v='+id);
 function get(b){return fetch(b+q).then(function(r){return r.json()}).then(function(j){if(!j.title)throw 0;return j.title})}
 get('https://www.youtube.com/oembed?format=json&url=').catch(function(){return get('https://noembed.com/embed?url=')}).then(function(t){var a=ytGetL();a.forEach(function(x){if(x.id===id)x.t=t});ytSetL(a)}).catch(function(){})}
-function ytEdit(u){var id=ytVid(u);ytPlay('');lbAll().catch(function(){return[]}).then(function(a){var o=a.filter(function(c){return c.yt===id}).sort(function(p,q){return q.add-p.add})[0];if(o)lbUse([o]);else{lbPend=id;if(ytIsShort(u)){lbYT(u);return}var x=$('vdYtX');if(x){x.hidden=false;ytShow(x);x.scrollIntoView({block:'center'})}msg('Video ini belum ada di Pustaka. Ketuk Pilih video dari galeri.',5000)}})}
+function ytEdit(u){var id=ytVid(u);ytPlay('');lbAll().catch(function(){return[]}).then(function(a){var o=a.filter(function(c){return c.yt===id}).sort(function(p,q){return q.add-p.add})[0];if(o)lbUse([o]);else{lbPend=id;lbYT(u);return;var x=$('vdYtX');if(x){x.hidden=false;ytShow(x);x.scrollIntoView({block:'center'})}msg('Video ini belum ada di Pustaka. Ketuk Pilih video dari galeri.',5000)}})}
 setInterval(function(){var L=$('vdYtL');if(L&&!L.dataset.r)ytRender()},1000);
 function lbYtFind(u){var x=$('vdYtX');if(x)x.hidden=true;var id=ytAdd(u);if(id){var D=$('vdLb');if(D){D.open=true;setTimeout(function(){D.scrollIntoView({block:'start'})},150)}msg('Link masuk Pustaka klip. Ketuk Edit untuk memakainya.',4000)}}
 function lbYT(u){lbSrv(u,'/admin/api/yt','YouTube')}
+function lbErrInfo(e,ep){var m=String(e&&e.message||'koneksi putus'),st=e&&e.status,dt=e&&e.detail,h;
+if(st===404)h='Server admin belum punya jalur '+ep+'. Worker perlu diperbarui.';
+else if(st===400||st===422)h='Server menolak link ini (format tidak dikenali). Pastikan Worker sudah versi terbaru.';
+else if(st===403||st===429)h='YouTube atau server membatasi permintaan. Coba lagi nanti.';
+else if(st>=500)h='Server gagal mengambil video dari YouTube (YouTube sering memblokir pengunduhan dari server).';
+else if(/failed to fetch|networkerror|load failed/i.test(m))h='HP tidak bisa terhubung ke server admin (koneksi, CORS, atau Worker mati).';
+else if(m==='file kosong')h='Server mengirim file kosong.';
+else if(e&&/ReferenceError|TypeError/.test(e.name||''))h='Kemungkinan galat kode di admin, bukan server. Salin detail dan kirim ke saya.';
+else h='Penyebab tidak dikenal.';
+return{hint:h,raw:'['+ep+'] '+(st?'HTTP '+st+' \u00b7 ':'')+(e&&e.name&&e.name!=='Error'?e.name+': ':'')+m+(dt?' \u00b7 '+(Array.isArray(dt)?dt.join('; '):String(dt)):'')}}
 function lbBody(u,ep){var o={url:u},q='';if(ep==='/admin/api/yt'){var e=$('vdYtQ');q=e?e.value:'';if(q){o.q=q;o.quality=q}}return o}
 function lbBlob(r,lab){var tot=+r.headers.get('content-length')||0;if(!r.body||!r.body.getReader)return r.blob();
 var rd=r.body.getReader(),ch=[],n=0,last=0;
@@ -3096,16 +3107,16 @@ msg('Mengunduh '+lab+'… '+bar+lbSz(n)+(tot?' / '+lbSz(tot):''),0)}
 pump()}).catch(no)})()})}
 function lbSrv(u,ep,lab){
 if(!SPW){var w=prompt('Password admin untuk mengambil video '+lab);if(!w)return;SPW=w;try{localStorage.setItem('spw',w)}catch(x){}}
-var yx=$('vdYtX');if(yx)yx.hidden=true;
+var yx=$('vdYtX');if(yx)yx.hidden=true;var ee0=$('vdYtE'),eb0=$('vdYtEb');if(ee0)ee0.hidden=true;if(eb0)eb0.hidden=true;
 msg('Menghubungi server untuk '+lab+'…',0);
 sApi(ep,lbBody(u,ep)).then(function(r){
-if(!r.ok)return r.json().catch(function(){return{}}).then(function(j){var e=new Error(j.error||('HTTP '+r.status));e.detail=j.detail;throw e});
+if(!r.ok)return r.json().catch(function(){return{}}).then(function(j){var e=new Error(j.error||('HTTP '+r.status));e.detail=j.detail;e.status=r.status;throw e});
 return lbBlob(r,lab).then(function(b){if(!b.size)throw new Error('file kosong');var id=(u.match(/\/video\/(\d+)/)||[])[1]||lbYtId(u)||Date.now().toString(36),ti='';try{ti=lbTi(decodeURIComponent(r.headers.get('x-title')||''))}catch(x){}var fl=new File([b],(ti||(ep==='/admin/api/yt'?'shorts-':'tiktok-')+id)+'.mp4',{type:'video/mp4'});
 if(ep==='/admin/api/yt'){fl=lbFix(fl);addF([fl],'v');msg('Video YouTube masuk ke editor.',3000);lbSave(fl,lab).then(function(o){if(!o)return;o.yt=ytVid(u);o.lk=1;return lbPut(o)}).then(lbRender);return}
 lbIn([fl],lab)})
 }).catch(function(e){
 if(e&&e.auth){msg('Password salah. Coba lagi.',5000);return}
-if(ep==='/admin/api/yt'&&yx){lbPend=ytVid(u);console.warn('yt',e&&e.message,e&&e.detail);yx.hidden=false;ytShow(yx);msg('Gagal mengambil dari YouTube. Pilih filenya di bawah.',3500);yx.scrollIntoView({block:'center'});return}
+if(ep==='/admin/api/yt'&&yx){lbPend=ytVid(u);console.warn('yt',e&&e.message,e&&e.detail);var ei=lbErrInfo(e,ep);window.__lbErr=ei.raw+' | link: '+u;var ee=$('vdYtE'),eb=$('vdYtEb');if(ee){ee.textContent=ei.hint+' Detail: '+ei.raw;ee.hidden=false}if(eb)eb.hidden=false;yx.hidden=false;ytShow(yx);msg('Gagal: '+ei.hint,7000);yx.scrollIntoView({block:'center'});return}
 msg('Gagal: '+((e&&e.message)||'koneksi putus')+(e&&e.detail?' ('+e.detail.join('; ')+')':'')+'. Simpan videonya ke galeri lalu pilih filenya.',10000)})}
 function lbUrl(u){u=lbFindUrl(u);if(!u){msg('Tidak ada link yang terbaca. Tempel link yang diawali https://',3000);return}
 if(lbP.test(u)){if(lbIsTT(u)){lbTT(u);return}if(ytVid(u)){lbYtFind(u);return}msg('Link halaman platform (Instagram, video YouTube biasa, dll.) tidak bisa diunduh dari browser; hanya TikTok dan YouTube Shorts (youtube.com/shorts/…) yang didukung. Simpan videonya ke galeri (Bagikan, Simpan video), lalu ketuk Tambah video/foto atau tempel filenya di kotak.',8000);return}
@@ -3132,10 +3143,11 @@ if(U&&navigator.storage&&navigator.storage.estimate)navigator.storage.estimate()
 function lbAct(a,b){var id=b.dataset.id;
 if(a==='lb_paste'){lbClip();return}
 if(a==='lb_gal'){lbPick();return}
-if(a==='lb_ydl'){var yd=ytGetL().filter(function(x){return x.id===(id||lbPend)})[0],du=yd?ytUrl(yd):(lbPend?'https://www.youtube.com/watch?v='+lbPend:'');if(!du)return;if(yd)lbPend=yd.id;lbYT(du);return}
+if(a==='lb_yerr'){var tx=window.__lbErr||'';if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(tx).then(function(){msg('Detail error disalin',2500)}).catch(function(){prompt('Salin detail error',tx)})}else prompt('Salin detail error',tx);return}
+if(a==='lb_ydl'){var yd=ytGetL().filter(function(x){return x.id===(id||lbPend)})[0],du=yd?ytSrc(yd):(lbPend?'https://www.youtube.com/watch?v='+lbPend:'');if(!du)return;if(yd)lbPend=yd.id;lbYT(du);return}
 if(a==='lb_yto'){var yo=ytGetL().filter(function(x){return x.id===lbPend})[0];window.open(yo?ytUrl(yo):(lbPend?'https://www.youtube.com/watch?v='+lbPend:'https://www.youtube.com/'),'_blank','noopener');return}
 if(a==='lb_yw'){ytPlay(id);return}if(a==='lb_yx'){ytPlay('');return}
-if(a==='lb_ye'){var y=ytGetL().filter(function(x){return x.id===id})[0];if(y)ytEdit(ytUrl(y));return}
+if(a==='lb_ye'){var y=ytGetL().filter(function(x){return x.id===id})[0];if(y)ytEdit(ytSrc(y));return}
 if(a==='lb_yd'){ytSetL(ytGetL().filter(function(x){return x.id!==id}));ytPlay('');return}
 if(a==='lb_link'){var vk=$('vdLk'),lu=lbFindUrl(vk&&vk.value);if(vk&&lu)vk.value=lu;lbUrl(lu);return}
 if(a==='lb_usesel'||a==='lb_delsel'){var ids=Object.keys(lbS);if(!ids.length){msg('Centang klip dulu',2500);return}
