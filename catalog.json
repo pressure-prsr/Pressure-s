@@ -3592,6 +3592,38 @@
    "pe": "2026-12-11",
    "shop": "overlay-controller-ps5-dualsense-mortal-combat-edition",
    "srv": 1
+  },
+  {
+   "n": "Overlay Controller PS5 DualSense - Sukuna Edition",
+   "ne": "PS5 DualSense Controller Overlay - Sukuna Edition",
+   "d": "Overlay controller PS5 DualSense bertema Sukuna yang bergerak mengikuti gamepad kamu. Dikirim sebagai link, tinggal tempel di OBS atau Streamlabs.",
+   "de": "PS5 DualSense controller overlay with a Sukuna theme that follows your gamepad live. Delivered as a link, just paste it into OBS or Streamlabs.",
+   "h": 290000,
+   "usd": 23,
+   "g": "other",
+   "os": "controller",
+   "hide": false,
+   "file": "overlays/sukuna-satu-file.html",
+   "ctl": true,
+   "pv": "demo",
+   "sub": "ps5-dualsense",
+   "tag": "Baru",
+   "tage": "New",
+   "nd": "2026-12-11",
+   "pk": "ps5",
+   "pks": "av~1~1~1~ab+bump+trig+ls+rs+menu+dpad+share",
+   "pr": 145000,
+   "pru": 12,
+   "ps": "2026-11-11",
+   "pe": "2026-12-11",
+   "ft": [
+    "Tombol, stik, dan trigger bereaksi langsung saat ditekan"
+   ],
+   "fte": [
+    "Buttons, sticks, and triggers react instantly when pressed"
+   ],
+   "shop": "overlay-controller-ps5-dualsense-sukuna-edition",
+   "srv": 1
   }
  ],
  "rate": 12500,
