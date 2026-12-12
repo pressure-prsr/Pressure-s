@@ -3697,6 +3697,33 @@
    ],
    "shop": "overlay-controller-ps5-dualsense-sukuna-edition",
    "srv": 1
+  },
+  {
+   "n": "Overlay Controller Xbox Series X - Xbox Elite Series 2 Edition",
+   "ne": "Xbox Series X Controller Overlay - Xbox Elite Series 2 Edition",
+   "d": "Overlay controller Xbox Series X bertema Xbox Elite Series 2 yang bergerak mengikuti gamepad kamu. Dikirim sebagai link, tinggal tempel di OBS atau Streamlabs.",
+   "de": "Xbox Series X controller overlay with a Xbox Elite Series 2 theme that follows your gamepad live. Delivered as a link, just paste it into OBS or Streamlabs.",
+   "h": 500000,
+   "usd": 40,
+   "g": "other",
+   "os": "controller",
+   "hide": false,
+   "file": "overlays/xbox-elite-series-2-overlay-v11.html",
+   "ctl": true,
+   "pv": "demo",
+   "sub": "xbox-series-x",
+   "tag": "Baru",
+   "tage": "New",
+   "nd": "2026-12-12",
+   "pks": "av~1~1~1~ab+bump+trig+ls+rs+menu+dpad+share",
+   "ft": [
+    "Tombol, stik, dan trigger bereaksi langsung saat ditekan"
+   ],
+   "fte": [
+    "Buttons, sticks, and triggers react instantly when pressed"
+   ],
+   "shop": "overlay-controller-xbox-series-x-xbox-elite-series-2-edition",
+   "srv": 1
   }
  ],
  "rate": 12500,
